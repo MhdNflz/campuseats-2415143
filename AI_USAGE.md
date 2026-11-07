@@ -61,3 +61,42 @@ why: displayMenu is a ghost variable so to fix it is to point to selectedVendor.
 why: it didnt have an action to fix it is adding () => to turn it into action so it will be onSelect={() => setSelectedVendorId(vendor.id)}
 
 - One thing the AI got wrong and how I fixed it: 
+
+## Week 4
+- Tool(s): DeepSeek, Gemini
+- What I asked for: 
+1) how to put the list of food in the order page
+2) when click add to cart button it doesnt add to cart and the count cart still 0
+3) error after try to run npm run dev:
+react-router.js?v=81d879f0:700 Invalid hook call. Hooks can only be called inside of the body of a function component. This could happen for one of the following reasons:
+1. You might have mismatching versions of React and the renderer (such as React DOM)
+2. You might be breaking the Rules of Hooks
+3. You might have more than one copy of React in the same app
+See https://react.dev/link/invalid-hook-call for tips about how to de
+
+- What I kept, changed or rejected, and why: 
+1.kept:
+<ul className="cart-list">
+  {order.items.map((line) => (
+    <li key={line.item.id} className="cart-line">
+      <span className="cart-name">{line.item.name}</span>
+      <span className="muted">× {line.qty}</span>
+      <span className="line-total">
+        RM {(line.item.price * line.qty).toFixed(2)}
+      </span>
+    </li>
+  ))}
+</ul>
+
+2. rejected: 
+const value = {
+  cart, orders, cartCount, cartTotal,
+  addToCart: handleAddToCart,
+  changeQty:  handleChangeQty,
+  removeItem: handleRemove,
+  placeOrder: handlePlaceOrder,
+}
+because there is an easy way to just make all the same rather than assign it to another name
+
+- One thing the AI got wrong and how I fixed it: 
+3. It said to try downgrades the react to React18 but the error still the same. Then I run the command 'npm ls react-dom' and see the problem was the react-router itself never installed. 

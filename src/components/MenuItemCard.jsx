@@ -1,4 +1,9 @@
-function MenuItemCard({item, onAdd, isFav, onToggleFavourite}) {
+import { useCart } from "../hooks/useCart"
+
+function MenuItemCard({item, }) {
+
+    const {handleAddToCart, favourite, toggleFav } = useCart()
+    const isFav = favourite.includes(item.id)
 
     return(
         <article className="card menu-card">
@@ -6,21 +11,22 @@ function MenuItemCard({item, onAdd, isFav, onToggleFavourite}) {
                 {item.name.charAt(0)}
             </div>
 
+            <p className="tag">{item.category} </p>
             <button
-                onClick={() => onToggleFavourite(item.id)}
+                onClick={() => toggleFav(item.id)}
                 style={{background: 'none', border: 'none', fontSize: '1.5rem',
                     cursor: 'pointer', color: isFav ? 'gold':'gray'}}
             >
                 {isFav ? '★':'☆'}
             </button>
-            <p className="tag">{item.category} </p>
+
             <h3>{item.name}</h3>
             <p className="muted">{item.description}</p>
             <p className="price">RM {item.price.toFixed(2)}</p>
             <button 
                 className="btn" 
                 disabled={!item.available} 
-                onClick={() => onAdd(item)}
+                onClick={() => handleAddToCart(item)}
             >
                 {item.available ? 'Add to cart' : 'Sold out'}
             </button>
