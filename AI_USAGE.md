@@ -100,3 +100,9 @@ because there is an easy way to just make all the same rather than assign it to 
 
 - One thing the AI got wrong and how I fixed it: 
 3. It said to try downgrades the react to React18 but the error still the same. Then I run the command 'npm ls react-dom' and see the problem was the react-router itself never installed. 
+
+## Week 5
+- Tool(s): Gemini
+- What I asked for: check error on login feature and how to fix it
+- What I kept, changed or rejected, and why: I kept all the guide given as it help fix the problem.
+- One thing the AI got wrong and how I fixed it:-

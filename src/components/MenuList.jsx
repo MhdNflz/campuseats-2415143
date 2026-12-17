@@ -1,6 +1,6 @@
 import MenuItemCard from "./MenuItemCard.jsx";
 
-function MenuList({items = [], favourite = [], onToggleFavourite = () => {}}) {
+function MenuList({ items = [] }) {
     return (
         <div className="grid">
             {items.map((item) => (
