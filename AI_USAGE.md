@@ -106,3 +106,10 @@ because there is an easy way to just make all the same rather than assign it to 
 - What I asked for: check error on login feature and how to fix it
 - What I kept, changed or rejected, and why: I kept all the guide given as it help fix the problem.
 - One thing the AI got wrong and how I fixed it:-
+
+## Week 6
+- Tool(s): Gemini
+- What I asked for: how to implement favourite feature 
+- What I kept, changed or rejected, and why: 
+create src/services/favourite.js and update CartProvider.jsx by replace useLocalStorage('campuseats-fav', []) state and local toggleFav with live Firestore listener.
+- One thing the AI got wrong and how I fixed it:-

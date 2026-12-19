@@ -13,3 +13,19 @@ Fragment <> function is kind of same with <div> which is group multiple element 
 
 4. Name one benefit of splitting the UI into small components.
 By split it into small component can make the component more reusable.
+
+# Week 6 reflection
+
+1. Explain, step by step, what happens from the moment you click Place order until the new order appears on your Orders page.
+Name the functions in your own code that run, and say why you never call setOrders yourself.
+- When click Place order, in the CheckoutForm.jsx, the function handleSubmit will check the name, mahallah and pickup time using validate(values) and if nothing wrong it will call onPlaceOrder. Then in order.js, function placeOrders will splits cart by shop vendorId making each shop get its own order document that put all of them in one writeBatch, sending them to Firestore together with await batch.commit(). Each of the order start with status 'Received' and server timestamp order were taken. After Firestore saves it, CartPage will run clearCart() function that will emptied the cart and navigate user to the order page. In the OrdersPage.jsx, useMyOrders() function will call subscribeToMyOrders(user.uid, (data) => { setOrders(data); setLoading(false) },(err) => { setError(err.message); setLoading(false) },) which opens live listener watching only the user orders. So the Firestore sees the new order and push it automatically to the listener, which update the screen.
+- You never call setOrders yourself as updated the screen manually might show something that wasnt actually saved. 
+
+2. Why is orders a top-level collection, and why does each order copy vendorName and each item’s name and price instead of storing only IDs?
+- orders at the top is to let student grab all their orders in one query, where('studentUid', '==', uid). It also to let the vendor to grab only their shop's order in one query, where('vendorId', '==', vendorId).
+- each order copy vendorName and each item’s name and price instead of storing only IDs is to saves the receipt history. When the vendor suddenly want to change the price of the item after the user already order, it will show the old price instead of new price.
+
+3. Your personal feature: which Firestore path and fields hold its data, and which line of your code reads it? Paste that line.
+- It save inside favourites/{uid} with one document one user and fields: itemIds where a list of the user favourite dish IDs.
+- The line that reads it is in src/services/favourite.js:
+onData(snap.exists() ? (snap.data().itemIds ?? []) : [])
