@@ -113,3 +113,13 @@ because there is an easy way to just make all the same rather than assign it to 
 - What I kept, changed or rejected, and why: 
 create src/services/favourite.js and update CartProvider.jsx by replace useLocalStorage('campuseats-fav', []) state and local toggleFav with live Firestore listener.
 - One thing the AI got wrong and how I fixed it:-
+
+## Week 7
+- Tool(s): Gemini
+- What I asked for: Uncaught ReferenceError: 
+  1. BecomeVendorPage is not defined at App (App.jsx:34:53)
+  2. Check if there any error or bug
+- What I kept, changed or rejected, and why: 
+  1. Add the missing imports of RoleRoute, BecomeVendorPage, AdminPage, DashboardPage to App.jsx
+  2. Fix small bug in VendorOrders.jsx where $ and {i.qty} split across two line and change it to ${i.qty}
+- One thing the AI got wrong and how I fixed it:-

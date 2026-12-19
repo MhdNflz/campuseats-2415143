@@ -29,3 +29,38 @@ Name the functions in your own code that run, and say why you never call setOrde
 - It save inside favourites/{uid} with one document one user and fields: itemIds where a list of the user favourite dish IDs.
 - The line that reads it is in src/services/favourite.js:
 onData(snap.exists() ? (snap.data().itemIds ?? []) : [])
+
+# Week 7 reflection
+
+1. Copy one rule from your firestore.rules (the order or the menu rule) and explain it line by line: who is allowed, and which condition stops everyone else.
+menu rule:
+match /menu/{itemId} {
+  allow read: if request.auth != null;
+  allow create: if request.auth != null && request.resource.data.vendorId == request.auth.uid;
+  allow update, delete: if request.auth != null && resource.data.vendorId == request.auth.uid;
+}
+
+allow read: anyone who log in can see the menu
+allow create: can add food item only if the user log in and stamp own user ID as the owner
+allow update, delete: can edit like change price and delete food item if only the user ID match the owner's ID that already saved on that item
+condition that stops everyone else: that ID check vendorId == request.auth.uid . If student or another vendor tries to change price, their ID wont match the owner's ID and will be block immediately
+
+2. For users, vendors, menu and orders: who can read and who can write each one, according to your rules?
+user = 
+read: themselves or an admin
+write: editing their own profile or an admin
+
+vendors =
+read: anyone who log in can see the stalls
+write: only the vendors own stall or an admin
+
+menu = 
+read: anyone who log in can see the menu
+write: only the vendor who owns that food item or an admin
+
+orders =
+read: student who order, vendor that make it or an admin
+write: student create the order, vendor can update the status of the order while admin can do anything
+
+3. Why is hiding the vendor buttons in React not enough to stop a student changing a menu price? What actually stops it?
+- It is not enough because although you cant see the button, people can just open the browser's developer tools and send a command directly to the database to change thing. The Firestore's server will check their ID first to see if they arent the owner, it can refuses the change.
