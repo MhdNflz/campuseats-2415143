@@ -7,7 +7,7 @@ import MenuItemCard from "../components/MenuItemCard";
 
 function FavPage() {
     const {vendors, loading, error } = useVendors()
-    const { favourite } = useCart()
+    const { favourite, handleAddToCart, toggleFav } = useCart()
     const [menusByVendor, setMenusByVendor] = useState({})
     const [menuError, setMenuError] = useState(null)
 
@@ -53,7 +53,13 @@ function FavPage() {
             <h2 className="section-title">My Favourite Dishes ({favItems.length})</h2>
             <div className="grid">
                 {favItems.map((item) => (
-                    <MenuItemCard key={item.id} item={item} />
+                    <MenuItemCard
+                        key={item.id}
+                        item={item}
+                        onAdd={handleAddToCart}
+                        isFav={favourite.includes(item.id)}
+                        onToggleFav={toggleFav}
+                    />
                 ))}
             </div>
         </section>

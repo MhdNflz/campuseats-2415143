@@ -64,3 +64,8 @@ write: student create the order, vendor can update the status of the order while
 
 3. Why is hiding the vendor buttons in React not enough to stop a student changing a menu price? What actually stops it?
 - It is not enough because although you cant see the button, people can just open the browser's developer tools and send a command directly to the database to change thing. The Firestore's server will check their ID first to see if they arent the owner, it can refuses the change.
+
+# Week 8 reflection
+1. List your tests (at least 3). For each: what it checks, and what bug it would catch.
+2. Your deployment: the steps you ran, your live URL, and one problem you hit (e.g. 404 on refresh) with its fix.
+3. One decision from Weeks 5–8 you would make differently now, and why.

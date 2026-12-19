@@ -1,38 +1,40 @@
-import { useCart } from "../hooks/useCart"
+import { memo } from "react"
 
-function MenuItemCard({item, }) {
-
-    const {handleAddToCart, favourite, toggleFav } = useCart()
-    const isFav = favourite.includes(item.id)
-
-    return(
+function MenuItemCard({ item, onAdd, isFav = false, onToggleFav }) {
+    return (
         <article className="card menu-card">
             <div className="thumb" aria-hidden="true">
                 {item.name.charAt(0)}
             </div>
 
-            <p className="tag">{item.category} </p>
+            <p className="tag">{item.category}</p>
             <button
-                onClick={() => toggleFav(item.id)}
-                style={{background: 'none', border: 'none', fontSize: '1.5rem',
-                    cursor: 'pointer', color: isFav ? 'gold':'gray'}}
+                type="button"
+                aria-label={isFav ? `Remove ${item.name} from favourites` : `Add ${item.name} to favourites`}
+                onClick={() => onToggleFav?.(item.id)}
+                style={{
+                    background: 'none',
+                    border: 'none',
+                    fontSize: '1.5rem',
+                    cursor: 'pointer',
+                    color: isFav ? 'gold' : 'gray',
+                }}
             >
-                {isFav ? '★':'☆'}
+                {isFav ? '★' : '☆'}
             </button>
 
             <h3>{item.name}</h3>
             <p className="muted">{item.description}</p>
             <p className="price">RM {item.price.toFixed(2)}</p>
-            <button 
-                className="btn" 
-                disabled={!item.available} 
-                onClick={() => handleAddToCart(item)}
+            <button
+                className="btn"
+                disabled={!item.available}
+                onClick={() => onAdd(item)}
             >
                 {item.available ? 'Add to cart' : 'Sold out'}
             </button>
         </article>
-        
     )
 }
 
-export default MenuItemCard
+export default memo(MenuItemCard)
