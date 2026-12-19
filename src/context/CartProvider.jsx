@@ -1,20 +1,40 @@
 import { CartContext } from "./cart-context";
 import { useLocalStorage } from "../hooks/useLocalStorage"; 
+import { subscribeToFavourites, toggleFavourite } from "../services/favourite";
+import { useEffect, useState } from "react";
+import { useAuth } from "../hooks/useAuth";
 
 function CartProvider({children}) {
 
+    const { user } = useAuth()
     const [cart, setCart] = useLocalStorage('campuseats-cart', [])
-    const [orders, setOrders] = useLocalStorage('campuseats-orders', [])
 
     const cartCount = cart.reduce((sum,line) => sum + line.qty, 0)
-    const cartTotal = cart.reduce((sum,line) => sum + line.item.price * line.qty, 0)
+    const total = cart.reduce((sum,line) => sum + line.item.price * line.qty, 0)
 
-    const [favourite, setFavourite] = useLocalStorage('campuseats-fav', [])
+    const [favourite, setFavourite] = useState([])
 
-    const toggleFav = (itemId) => {
-        setFavourite((prev) =>
-            prev.includes(itemId) ? prev.filter((x) => x !== itemId) : [...prev,itemId]
+    useEffect(() => {
+        if (!user) {
+            setFavourite([])
+            return
+        }
+        const unsubscribe = subscribeToFavourites(
+            user.uid,
+            (ids) => setFavourite(ids),
+            (err) => console.error('Failed to load favourites:', err.message),
         )
+        return unsubscribe
+    }, [user])
+
+    async function toggleFav(itemId) {
+        if (!user) return
+        const isFav = favourite.includes(itemId)
+        try {
+            await toggleFavourite(user.uid, itemId, isFav)
+        } catch (err) {
+            console.error('Failed to update favourite:', err.message)
+        }
     }
 
     function handleAddToCart(item) {
@@ -29,7 +49,7 @@ function CartProvider({children}) {
         })
     }
 
-    function handleChangeQty(itemId, delta) {
+    function changeQty(itemId, delta) {
         setCart((prev) => {
             return prev
             .map((line) =>
@@ -39,23 +59,15 @@ function CartProvider({children}) {
         })
     }
 
-    function handleRemove(itemId) {
+    function removeFromCart(itemId) {
         setCart((prev) => prev.filter((line) => line.item.id !== itemId))
     }
 
-    function onPlaceOrder(details) {
-        const total = cart.reduce((sum, line) => sum + line.item.price * line.qty, 0) 
-        const order = {
-            ...details,
-            id: Date.now(),
-            total,
-            items: cart,
-        }
-        setOrders((prev) => [...prev, order])
+    function clearCart() {
         setCart([])
     }
 
-    const value = {cart, orders, favourite, toggleFav, cartCount, cartTotal, handleAddToCart, handleChangeQty, handleRemove, onPlaceOrder}
+    const value = {cart, favourite, toggleFav, cartCount, total, handleAddToCart, changeQty, removeFromCart, clearCart}
     return <CartContext.Provider value={value}>
         {children}
     </CartContext.Provider>
