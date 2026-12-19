@@ -66,4 +66,9 @@ service cloud.firestore {
         && resource.data.status == 'Received';
     }
 
-    
+    // personal feature (Digit 3 · Favourite items): only the owner can read and write their favourite menu.
+    match /favourites/{uid} {
+      allow read, write: if isUser(uid);
+    }
+  }
+}
